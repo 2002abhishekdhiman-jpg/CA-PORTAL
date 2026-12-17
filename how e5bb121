@@ -1,0 +1,12 @@
+[33m0935784[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;31morigin/master[m[33m, [m[1;31morigin/Abhishek[m[33m, [m[1;32mAbhishek[m[33m)[m HEAD@{0}: checkout: moving from Abhishek to master
+[33m0935784[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;31morigin/master[m[33m, [m[1;31morigin/Abhishek[m[33m, [m[1;32mAbhishek[m[33m)[m HEAD@{1}: checkout: moving from master to Abhishek
+[33m0935784[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;31morigin/master[m[33m, [m[1;31morigin/Abhishek[m[33m, [m[1;32mAbhishek[m[33m)[m HEAD@{2}: checkout: moving from e5bb1212db30145c0b9f7ba8b5ffeb490689027b to master
+[33me5bb121[m HEAD@{3}: commit: Add import client functionality to every section
+[33mea861f3[m HEAD@{4}: reset: moving to HEAD~1
+[33m0935784[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;31morigin/master[m[33m, [m[1;31morigin/Abhishek[m[33m, [m[1;32mAbhishek[m[33m)[m HEAD@{5}: checkout: moving from master to 0935784
+[33m0935784[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;31morigin/master[m[33m, [m[1;31morigin/Abhishek[m[33m, [m[1;32mAbhishek[m[33m)[m HEAD@{6}: merge Abhishek: Fast-forward
+[33mea861f3[m HEAD@{7}: checkout: moving from Abhishek to master
+[33m0935784[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;31morigin/master[m[33m, [m[1;31morigin/Abhishek[m[33m, [m[1;32mAbhishek[m[33m)[m HEAD@{8}: commit: home button added in dashboard
+[33mea861f3[m HEAD@{9}: checkout: moving from master to Abhishek
+[33mea861f3[m HEAD@{10}: commit: ai api added
+[33mdd93993[m HEAD@{11}: commit (initial): Added preview, download, share, print

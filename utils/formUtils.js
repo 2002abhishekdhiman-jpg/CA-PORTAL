@@ -1,0 +1,1 @@
+export const emptyValueFor = (type) => (type === "number" ? 0 : "");

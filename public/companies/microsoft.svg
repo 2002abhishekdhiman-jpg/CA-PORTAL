@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" width="100%" height="100%">
+  <!-- Top Left - Orange-Red -->
+  <rect x="0" y="0" width="11" height="11" fill="#F25022"/>
+  
+  <!-- Top Right - Green -->
+  <rect x="12" y="0" width="11" height="11" fill="#7FBA00"/>
+  
+  <!-- Bottom Left - Blue -->
+  <rect x="0" y="12" width="11" height="11" fill="#00A4EF"/>
+  
+  <!-- Bottom Right - Yellow -->
+  <rect x="12" y="12" width="11" height="11" fill="#FFB900"/>
+</svg>

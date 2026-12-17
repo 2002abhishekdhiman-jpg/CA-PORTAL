@@ -1,0 +1,217 @@
+[33mcommit e5bb1212db30145c0b9f7ba8b5ffeb490689027b[m
+Author: Abhishek Dhiman <2002abhishekdhiman@gmail.com>
+Date:   Thu Jul 23 20:31:49 2026 +0530
+
+    Add import client functionality to every section
+
+[1mdiff --git a/app/components/dashboard/GenericSection.jsx b/app/components/dashboard/GenericSection.jsx[m
+[1mindex e94290c..5821be3 100644[m
+[1m--- a/app/components/dashboard/GenericSection.jsx[m
+[1m+++ b/app/components/dashboard/GenericSection.jsx[m
+[36m@@ -49,7 +49,13 @@[m [mexport const GenericSection = ({[m
+   addLabel = "+ Add New",[m
+   rowActions,[m
+   confirmDeleteLabel = "this record",[m
+[32m+[m[32m  enableClientImport = false,[m
+[32m+[m[32m  clients = [],[m
+[32m+[m[32m  onClientImport,[m
+[32m+[m[32m  importDefaults[m
+ }) => {[m
+[32m+[m[32m  const [isImportModalOpen, setIsImportModalOpen] = useState(false);[m
+[32m+[m[32m  const [clientSearch, setClientSearch] = useState("");[m
+   const [searchTerm, setSearchTerm] = useState("");[m
+   const [filterStatus, setFilterStatus] = useState("All");[m
+   const [isModalOpen, setIsModalOpen] = useState(false);[m
+[36m@@ -69,6 +75,17 @@[m [mexport const GenericSection = ({[m
+ [m
+   const [formData, setFormData] = useState(buildDefaultForm);[m
+ [m
+[32m+[m[32m  const filteredClients = useMemo(() => {[m
+[32m+[m[32m    return clients.filter((client) => {[m
+[32m+[m[32m      const q = clientSearch.toLowerCase();[m
+[32m+[m
+[32m+[m[32m      return ([m
+[32m+[m[32m        client.name.toLowerCase().includes(q) ||[m
+[32m+[m[32m        client.gstin.toLowerCase().includes(q)[m
+[32m+[m[32m      );[m
+[32m+[m[32m    });[m
+[32m+[m[32m  }, [clients, clientSearch]);[m
+[32m+[m
+   useEffect(() => {[m
+     const handleClickOutside = (event) => {[m
+       if (menuRef.current && !menuRef.current.contains(event.target)) {[m
+[36m@@ -128,6 +145,140 @@[m [mexport const GenericSection = ({[m
+     setIsModalOpen(true);[m
+   };[m
+ [m
+[32m+[m[32m  const handleImportClient = (client) => {[m
+[32m+[m
+[32m+[m[32m    // GST[m
+[32m+[m[32m    if (title === "GST Returns") {[m
+[32m+[m[32m      onAdd({[m
+[32m+[m[32m        clientId: client.id,[m
+[32m+[m[32m        clientName: client.name,[m
+[32m+[m[32m        gstin: client.gstin,[m
+[32m+[m
+[32m+[m[32m        returnType: "GSTR-3B",[m
+[32m+[m[32m        month: "",[m
+[32m+[m[32m        dueDate: "",[m
+[32m+[m[32m        status: "Pending",[m
+[32m+[m[32m      });[m
+[32m+[m
+[32m+[m[32m      setIsImportModalOpen(false);[m
+[32m+[m[32m      setClientSearch("");[m
+[32m+[m[32m      return;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    // Income Tax[m
+[32m+[m[32m    if (title === "Income Tax Returns") {[m
+[32m+[m[32m      onAdd({[m
+[32m+[m[32m        clientId: client.id,[m
+[32m+[m[32m        clientName: client.name,[m
+[32m+[m[32m        pan: client.pan,[m
+[32m+[m
+[32m+[m[32m        assessmentYear: "",[m
+[32m+[m[32m        dueDate: "",[m
+[32m+[m[32m        status: "Not Filed",[m
+[32m+[m[32m      });[m
+[32m+[m
+[32m+[m[32m      setIsImportModalOpen(false);[m
+[32m+[m[32m      setClientSearch("");[m
+[32m+[m[32m      return;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    // TDS[m
+[32m+[m[32m    if (title === "TDS Returns") {[m
+[32m+[m[32m      onAdd({[m
+[32m+[m[32m        clientId: client.id,[m
+[32m+[m[32m        clientName: client.name,[m
+[32m+[m[32m        tan: client.tan,[m
+[32m+[m
+[32m+[m[32m        section: "",[m
+[32m+[m[32m        quarter: "",[m
+[32m+[m[32m        dueDate: "",[m
+[32m+[m[32m        status: "Pending",[m
+[32m+[m[32m      });[m
+[32m+[m
+[32m+[m[32m      setIsImportModalOpen(false);[m
+[32m+[m[32m      setClientSearch("");[m
+[32m+[m[32m      return;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    // ROC[m
+[32m+[m[32m    if (title === "ROC Filings") {[m
+[32m+[m[32m      onAdd({[m
+[32m+[m[32m        clientId: client.id,[m
+[32m+[m[32m        clientName: client.name,[m
+[32m+[m
+[32m+[m[32m        formType: "",[m
+[32m+[m[32m        financialYear: "",[m
+[32m+[m[32m        dueDate: "",[m
+[32m+[m[32m        status: "Pending",[m
+[32m+[m[32m      });[m
+[32m+[m
+[32m+[m[32m      setIsImportModalOpen(false);[m
+[32m+[m[32m      setClientSearch("");[m
+[32m+[m[32m      return;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    // Invoices[m
+[32m+[m[32m    if (title === "Invoices") {[m
+[32m+[m[32m      onAdd({[m
+[32m+[m[32m        clientId: client.id,[m
+[32m+[m[32m        clientName: client.name,[m
+[32m+[m
+[32m+[m[32m        description: "",[m
+[32m+[m[32m        amount: "",[m
+[32m+[m[32m        issueDate: new Date().toISOString().slice(0, 10),[m
+[32m+[m[32m        dueDate: "",[m
+[32m+[m[32m        status: "Pending",[m
+[32m+[m[32m      });[m
+[32m+[m
+[32m+[m[32m      setIsImportModalOpen(false);[m
+[32m+[m[32m      setClientSearch("");[m
+[32m+[m[32m      return;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    if (title === "Tasks") {[m
+[32m+[m[32m      onAdd({[m
+[32m+[m[32m        clientId: client.id,[m
+[32m+[m[32m        clientName: client.name,[m
+[32m+[m
+[32m+[m[32m        title: "",[m
+[32m+[m[32m        description: "",[m
+[32m+[m[32m        assignedTo: "",[m
+[32m+[m[32m        category: "",[m
+[32m+[m[32m        dueDate: "",[m
+[32m+[m[32m        priority: "Medium",[m
+[32m+[m[32m        status: "Not Started",[m
+[32m+[m[32m      });[m
+[32m+[m
+[32m+[m[32m      setIsImportModalOpen(false);[m
+[32m+[m[32m      setClientSearch("");[m
+[32m+[m[32m      return;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    if (title === "Meetings") {[m
+[32m+[m[32m      onAdd({[m
+[32m+[m[32m        clientId: client.id,[m
+[32m+[m[32m        clientName: client.name,[m
+[32m+[m
+[32m+[m[32m        title: "",[m
+[32m+[m[32m        date: "",[m
+[32m+[m[32m        time: "",[m
+[32m+[m[32m        duration: "",[m
+[32m+[m[32m        topic: "",[m
+[32m+[m[32m        status: "Scheduled",[m
+[32m+[m[32m      });[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    // Default (Accounting ya future sections)[m
+[32m+[m[32m    setFormData((prev) => ({[m
+[32m+[m[32m      ...prev,[m
+[32m+[m[32m      clientId: client.id,[m
+[32m+[m[32m      clientName: client.name,[m
+[32m+[m[32m    }));[m
+[32m+[m
+[32m+[m[32m    setIsImportModalOpen(false);[m
+[32m+[m[32m    setClientSearch("");[m
+[32m+[m[32m  };[m
+[32m+[m
+   const handleDelete = (id) => {[m
+     if (confirm(`Are you sure you want to delete ${confirmDeleteLabel}?`)) {[m
+       onDelete(id);[m
+[36m@@ -248,13 +399,25 @@[m [mexport const GenericSection = ({[m
+             ? [{ label: "All Statuses", value: "All" }, ...statusOptions][m
+             : undefined[m
+         }[m
+[31m-        actionButton={{[m
+[31m-          label: addLabel,[m
+[31m-          onClick: () => {[m
+[31m-            resetForm();[m
+[31m-            setIsModalOpen(true);[m
+[32m+[m[32m        actionButtons={[[m
+[32m+[m[32m          ...(enableClientImport[m
+[32m+[m[32m            ? [[m
+[32m+[m[32m              {[m
+[32m+[m[32m                label: "Import Client",[m
+[32m+[m[32m                variant: "secondary",[m
+[32m+[m[32m                onClick: () => setIsImportModalOpen(true),[m
+[32m+[m[32m              },[m
+[32m+[m[32m            ][m
+[32m+[m[32m            : []),[m
+[32m+[m
+[32m+[m[32m          {[m
+[32m+[m[32m            label: addLabel,[m
+[32m+[m[32m            onClick: () => {[m
+[32m+[m[32m              resetForm();[m
+[32m+[m[32m              setIsModalOpen(true);[m
+[32m+[m[32m            },[m
+           },[m
+[31m-        }}[m
+[32m+[m[32m        ]}[m
+       />[m
+ [m
+       <div className="bg-white dark:bg-black rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700 overflow-visible">[m
+[36m@@ -455,53 +618,60 @@[m [mexport const GenericSection = ({[m
+           className=
